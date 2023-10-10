@@ -77,7 +77,11 @@ global.msg[0] = stringsetloc("I am a textbox", "i_am_the_text_id")
 Use the script to find every instance of an assignment, match to find the text id, and the index, and immediately below add an assignment
 to `global.msg_id`.
 
+REFERENCE: Use `^(?!.*global\.msg.*stringsetloc).*stringsetloc.*$` to search for all other use cases of `stringsetloc`
 
+### Armor info related text
+
+See: [[Armor Text]]
 
 # Testing that needs to be done
 
