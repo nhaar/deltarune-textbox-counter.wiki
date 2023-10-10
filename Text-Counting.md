@@ -64,7 +64,7 @@ that is, all occurences of this case will call those functions. Here we will lis
 
 ### Simple `global.msg` assignment
 
-* STATUS: NOT SOLVED
+* STATUS: SOLVED
 
 In this case, the game will directly assign, eg
 
@@ -76,6 +76,8 @@ global.msg[0] = stringsetloc("I am a textbox", "i_am_the_text_id")
 
 Use the script to find every instance of an assignment, match to find the text id, and the index, and immediately below add an assignment
 to `global.msg_id`.
+
+
 
 # Testing that needs to be done
 
