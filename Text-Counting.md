@@ -8,11 +8,17 @@ Most of the text in DELTARUNE has its own text identifier (often referred in the
 
 Here you will understand the methods and obstacles for accomplishing this.
 
+NOTE: This page currently only covers chapter 2 related things. Chapter 1 will be covered in the future!
+
 # Why track the id?
 
 The ids have advantages and limitations. The advantage of them is that they give each textbox a UNIQUE representation, which is very useful for text strings that look the same in both languages, and for text strings that use text formatting, ie they merge different things together and interpolate variable. Without using the text id, it would be virtually impossible to keep track of all these things.
 
 Their disadvantage is that they do not necessarily yield "unique" text. There will be cases where the same text actually shows up under two different labels, though one could argue whether they are different. This lead to an arbitrariness in terms of choosing what is an actual unique text. The other disadvantage is that not ALL text in the game is actually contained like this. This specially includes text stored as images. As a starter though, it has been decided that it is best to start with the text ids, and treat every other case independently.
+
+# General strategy for obtaining the id of a displayed text
+
+Every text string that has an id follows a similar "path" before it gets displayed in the screen. It starts at a source point where both the english string and the string id are passed as arguments of a function. From there, the string will eventually get passed from variable to variable until it will be stored somewhere that will draw the text when needed. In order for the mod to keep track of all text accurately, it needs to **know when each text is drawn and that the string id for the drawn text is**. Below, we discuss more specific details.
 
 # Text from `obj_writer`
 
@@ -20,19 +26,11 @@ Their disadvantage is that they do not necessarily yield "unique" text. There wi
 
 The way the object works is by taking a look at the `global.msg`, an array that stores all the strings that are currently "ready to read". When it is created, it copies all of that into its own array called `nstring`, and assigns the message currently being read to `mystring`. It starts at index 0, and every time the player progresses, it fires the `scr_nextmsg` function to go to the next message.
 
-As such, it is actually very easy to keep track of the messages that the object read. Every time it is created, you check what `global.msg[0]` is, and everytime `scr_nextmsg` fires, you check what `mystring` is. The problem is that `global.msg` keeps the actual strings, and not the text ids. In order to figure out what the text id was for each message, we will need to look a bit further.
+As such, it is actually very easy to keep track of the messages that the object read. Every time it is created, you check what `global.msg[0]` is, and everytime `scr_nextmsg` fires, you check what `mystring` is. So there you go, you know when MOST of the text in the game is drawn. The problem left is to figure out the string ids.
 
-The approach that is currently being worked for solving this, is to create a parallel array callsed `global.msg_id`, which aims to keep track of the text ids for each index of `global.msg`. For example, make it so when `global.msg[0]` is a string, `global.msg_id[0]` is its string id. This approach (as will be discussed shortly) has worked out for a few cases already, but needs to be fully implemented still.
+The approach that is currently being worked for figuring it out is to create a parallel array callsed `global.msg_id`, which aims to keep track of the text ids for each index of `global.msg`. For example, make it so when `global.msg[0]` is a string, `global.msg_id[0]` is its string id.
 
-As it turns out, all the text occurence that uses `global.msg` can be summed up in two cases:
-
-1. The text that calls for the string id EXPLICITLY
-
-2. And the text that calls for it IMPLICITLY
-
-**At the moment, the mod has already succesfully covered up the first case. The current goal is to work on the second case.**
-
-Basically, every time a string id is used, it is done so using one of a few functions that find the localized string if the language is set to Japanese. These functions are:
+There's another thing that makes `obj_timer` special and that saves most of the time. As it turns out, there are a small number of functions used to call the text, them being:
 
 ```
 msgnextloc
@@ -47,22 +45,47 @@ msgsetsubloc
 
 (which are, by the way, the functions also needed for the `ExportEnLang.csx` script)
 
-What they do exactly isn't important, except that most of these functions already automatically set the values of `global.msg`, which is very helpful, and these are the functions that fall under case one. Since they set it automatically, it is very easy to modify the functions to not only set `global.msg`, but also set `global.msg_id`. All that is needed is to modify the function arguments and "drill" the string id down to the final function that eventually sets `global.msg_id`.
+Except for two of them, (`stringsetloc` and `stringsetsubloc`) all of them assign the values of `global.msg`, and since they take as argument the text string, they can be easily changed to automatically update `global.msg_id` with the correct ids, by changing their arguments and drilling the the string id down to the final function that eventually sets `global.msg_id`.
 
-However, a set of these functions actually don't set `global.msg`, and instead just return back the value of the string, acting as a sort of final converter of the strings, only being demanded to ensure the string is either English or Japanese text. In these cases, `global.msg` is set MANUALLY, and there is (as far as is known) no specific way to easily assign `global.msg_id` the id of the `global.msg` elements. Thus, each use case of `global.msg` must be handled separately, and these cases encompass the "second case" enumerated above.
+Doing that doesn't take many lines of code, but takes care of most of the work. The rest of the work needs to be done manually:
 
-## How to figure out the id from the second case?
+* Figure out what draws a text
+* Figure out how to get the string id when the text is drawn
 
-This is currently the important question to solve. For reference, the functions that are relevant here are:
+# How to figure out the id for strings using `stringsetloc` and `stringsetsubloc`?
 
+This is currently the important matter to work on. Here we list a general approach and all the specific cases worked out so far.
+
+First, the general strategy for how the text is drawn. Usually, text will be drawn by either `obj_writer`, which has more advanced drawing options, but it can be simplified on the `global.msg` array as discussed previous, or by a direct call for a draw text function. Given we know the string id, all we need to do to properly count a textbox is to add it to the count when it is drawn.
+
+Then, to figure out its string id. Different from the previous case where the string id could easily be accessed by modifying the functions, things aren't so simple with `stringsetloc` and `stringsetsubloc`. What they do is they take both the English string and text id, and give out the string for the correct language. However, this is all the information available, so even if we modify those functions we can't do anything with that information, we don't know if it was used in `global.msg` or something else. Unfortunately, the only solution known so far to mitigate this information loss would be to carry out a massive change of code; which thankfully can be done automatically by Undertale Mod Tool, though still requiring careful work to be carried out.
+
+In general, the string will come from an endpoint that will look like
+
+```gml
+some_variable = stringsetloc("Some text", "some_text_id")
 ```
-stringsetsubloc
-stringsetloc
+and it will get passed, sometimes through more than one variable, until it eventually gets to the being drawn, or until it gets passed to `global.msg`.
+
+** THE SOLUTION **
+
+To fix this, we will have to resort to a "parallel assignment". Just like how we create a parallel array for `global.msg`, which is `global.msg_id`, we can try doing something similar. Then, we add a parallel assignment to the variable
+
+```gml
+some_variable = stringsetloc("Some text", "some_text_id")
+some_variable_id = "some_text_id"
 ```
 
-that is, all occurences of this case will call those functions. Here we will list the cases that need solving
+And when the text is drawn, by some draw function, we can use a `append_text_line` function to save the progress
 
-### Simple `global.msg` assignment
+```gml
+some_draw_function(some_variable)
+append_text_line(some_variable_id)
+```
+
+This reasoning can be used for saving `global.msg_id`, as will be shown next.
+
+## Simple `global.msg` assignment
 
 * STATUS: SOLVED
 
@@ -79,7 +102,9 @@ to `global.msg_id`.
 
 REFERENCE: Use `^(?!.*global\.msg.*stringsetloc).*stringsetloc.*$` to search for all other use cases of `stringsetloc`
 
-### Armor info related text
+## Armor info related text
+
+* STATUS: WIP
 
 See: [[Armor Text]]
 
