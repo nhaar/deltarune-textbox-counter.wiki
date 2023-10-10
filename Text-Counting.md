@@ -22,7 +22,7 @@ The way the object works is by taking a look at the `global.msg`, an array that 
 
 As such, it is actually very easy to keep track of the messages that the object read. Every time it is created, you check what `global.msg[0]` is, and everytime `scr_nextmsg` fires, you check what `mystring` is. The problem is that `global.msg` keeps the actual strings, and not the text ids. In order to figure out what the text id was for each message, we will need to look a bit further.
 
-The approach that is currently being worked for solving this, is to create a parallel array callsed `global.msg_id`, which aims to keep track of the text ids for each index of `global.msg`. For example, make it so when `global.msg[0]` is a string, `glboal.msg_id[0]` is its string id. This approach (as will be discussed shortly) has worked out for a few cases already, but needs to be fully implemented still.
+The approach that is currently being worked for solving this, is to create a parallel array callsed `global.msg_id`, which aims to keep track of the text ids for each index of `global.msg`. For example, make it so when `global.msg[0]` is a string, `global.msg_id[0]` is its string id. This approach (as will be discussed shortly) has worked out for a few cases already, but needs to be fully implemented still.
 
 As it turns out, all the text occurence that uses `global.msg` can be summed up in two cases:
 
