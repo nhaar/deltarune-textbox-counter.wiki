@@ -8,6 +8,12 @@ Most of the text in DELTARUNE has its own text identifier (often referred in the
 
 Here you will understand the methods and obstacles for accomplishing this.
 
+# Why track the id?
+
+The ids have advantages and limitations. The advantage of them is that they give each textbox a UNIQUE representation, which is very useful for text strings that look the same in both languages, and for text strings that use text formatting, ie they merge different things together and interpolate variable. Without using the text id, it would be virtually impossible to keep track of all these things.
+
+Their disadvantage is that they do not necessarily yield "unique" text. There will be cases where the same text actually shows up under two different labels, though one could argue whether they are different. This lead to an arbitrariness in terms of choosing what is an actual unique text. The other disadvantage is that not ALL text in the game is actually contained like this. This specially includes text stored as images. As a starter though, it has been decided that it is best to start with the text ids, and treat every other case independently.
+
 # Text from `obj_writer`
 
 `obj_writer` is very useful for us because it is an object that handles MOST of the text in the game, so properly working on it will save most of the work.
