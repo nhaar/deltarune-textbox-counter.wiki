@@ -49,7 +49,7 @@ msgsetsubloc
 
 What they do exactly isn't important, except that most of these functions already automatically set the values of `global.msg`, which is very helpful, and these are the functions that fall under case one. Since they set it automatically, it is very easy to modify the functions to not only set `global.msg`, but also set `global.msg_id`. All that is needed is to modify the function arguments and "drill" the string id down to the final function that eventually sets `global.msg_id`.
 
-However, a set of these functions actually don't set `global.msg`, and instead just return back the value of the string, acting as a sort of final converter of the strings, only being demanded to ensure the string is either English or Japanese text. In these cases, `global.msg` is set MANUALLY, and there is (as far as is known) not specific way to easily assign `global.msg_id` the id of the `global.msg` elements. Thus, each use case of `global.msg` must be handled separately, and these cases encompass the "second case" enumerated above.
+However, a set of these functions actually don't set `global.msg`, and instead just return back the value of the string, acting as a sort of final converter of the strings, only being demanded to ensure the string is either English or Japanese text. In these cases, `global.msg` is set MANUALLY, and there is (as far as is known) no specific way to easily assign `global.msg_id` the id of the `global.msg` elements. Thus, each use case of `global.msg` must be handled separately, and these cases encompass the "second case" enumerated above.
 
 ## How to figure out the id from the second case?
 
