@@ -18,7 +18,7 @@ Their disadvantage is that they do not necessarily yield "unique" text. There wi
 
 `obj_writer` is very useful for us because it is an object that handles MOST of the text in the game, so properly working on it will save most of the work.
 
-The way the object works is by taking a look at the `global.msg`, an array that stores all the strings that are currently "read to read". When it is created, it copies all of that into its own array called `nstring`, and assigns the message currently being read to `mystring`. It starts at index 0, and every time the player progresses, it fires the `scr_nextmsg` function to go to the next message.
+The way the object works is by taking a look at the `global.msg`, an array that stores all the strings that are currently "ready to read". When it is created, it copies all of that into its own array called `nstring`, and assigns the message currently being read to `mystring`. It starts at index 0, and every time the player progresses, it fires the `scr_nextmsg` function to go to the next message.
 
 As such, it is actually very easy to keep track of the messages that the object read. Every time it is created, you check what `global.msg[0]` is, and everytime `scr_nextmsg` fires, you check what `mystring` is. The problem is that `global.msg` keeps the actual strings, and not the text ids. In order to figure out what the text id was for each message, we will need to look a bit further.
 
