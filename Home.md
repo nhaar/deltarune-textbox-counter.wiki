@@ -21,3 +21,10 @@ It's also possible to use the CLI to quickly restart and run. You can do so usin
 `load "PATH TO CLEAN DATA.WIN" -s "PATH TO THE SCRIPT" -o "PATH TO SAVE DATA.WIN"`
 
 and you can join it also with the command to run the DELTARUNE runner.
+
+# Contributing
+
+Next, you should consider looking at the next pages
+
+* [[Goals]] - General goals
+* [[Text Counting]] - Information about how the text counting is being done
