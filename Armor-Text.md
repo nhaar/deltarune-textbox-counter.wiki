@@ -15,18 +15,42 @@ Sets a series of temporary variables with text associated with an armor piece.
 
 # `(scr_armorinfo)armornametemp`
 
-`>> (scr_armorinfo_mine) chararmor1name, chararmor2name, (scr_shopmenu) _itempname, DRAW`
+`>> (scr_fusion_queue) fusionIngredientName1`
 
-# `scr_armorinfo_all`
+`>> (scr_fusion_queue) fusionIngredientName2`
 
-`armornametemp` >> `armorname` >> (`scr_armorinfo_mine`) `chararmor1name`, `chararmor2name`, (`scr_shopmenu`) `_itempname`, DRAW
+`>> (scr_fusion_queue) fusionResultName`
 
-# `scr_fusion_queue`
+# `(scr_fusion_queue) fusionIngredientName1`
 
-(`scr_armorinfo`) `armornametemp` >> `fusionIngredientName1`, `fusionIngredientName2`, `fusionResultName`
+`>> obj_fusionmenu.optionCommentA`
 
-`fusionIngredientName1` >> `optionCommentA` >> DRAW
-`fusionIngredientName2` >> `optionCommentB` >> DRAW
+# `(scr_fusion_queue) fusionIngredientName2`
 
-`fusionResultName` >> `obj_fusionmenu.optionText` >> `obj_custommenu.optionText` >> DRAW
-`fusionResultName` >> `obj_npc_hammerguy.fusionResultName` >> DRAW
+`>> obj_fusionmenu.optiomCommentB`
+
+# `obj_fusionmenu.optionCommentA`
+
+`>> DRAW`
+
+# `obj_fusionmenu.optionCommentB`
+
+`>> DRAW`
+
+# `(scr_fusion_queue) fusionResultName`
+
+`>> obj_fusionmenu.optionText`
+
+`>> obj_npc_hammerguy.fusionResultName`
+
+# `obj_fusionmenu.optionText`
+
+`>> obj_custommenu.optionText`
+
+# `obj_custommenu.optionText`
+
+`>> DRAW`
+
+# `obj_npc_hammerguy.fusionResultName`
+
+`>> DRAW`
