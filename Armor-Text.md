@@ -21,6 +21,16 @@ Sets a series of temporary variables with text associated with an armor piece.
 
 `>> (scr_fusion_queue) fusionResultName`
 
+`>> (scr_armorinfo_all) armorname`
+
+# `(scr_armorinfo_all) armorname`
+
+`>> (scr_shopmenu) _itempname`
+
+# `(scr_shopmenu) _itempname`
+
+`>> DRAW`
+
 # `(scr_fusion_queue) fusionIngredientName1`
 
 `>> obj_fusionmenu.optionCommentA`
