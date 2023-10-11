@@ -1,12 +1,12 @@
 # `scr_armorinfo`
 
 Sets a series of temporary variables with text associated with an armor piece.
->> armornametemp - Name of the armor
->> `armordesctemp` - Description
->> `amessage2temp` - Susie equip message
->> `amessage3temp` - Ralsei equip message
->> `amessage4temp` - Noelle equip message
->> `armorabilitytemp` - Armor ability
+`>> armornametemp - Name of the armor
+`>> armordesctemp` - Description
+`>> amessage2temp` - Susie equip message
+`>> amessage3temp` - Ralsei equip message
+`>> amessage4temp` - Noelle equip message
+`>> armorabilitytemp` - Armor ability
 
 << `scr_armorinfo_all`
 << `scr_fusion_queue`
