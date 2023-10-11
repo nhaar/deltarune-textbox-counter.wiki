@@ -1,6 +1,6 @@
 The `scr_armorinfo` function sets a series of temporary variables with text associated with an armor piece. These variables are:
 
-* `armornametemp` - Name of the armor
+* `[[armornametemp]]` - Name of the armor
 * `armordesctemp` - Description
 * `amessage2temp` - Susie equip message
 * `amessage3temp` - Ralsei equip message
