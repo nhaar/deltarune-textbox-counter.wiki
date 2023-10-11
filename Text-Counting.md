@@ -18,7 +18,66 @@ Their disadvantage is that they do not necessarily yield "unique" text. There wi
 
 # General strategy for obtaining the id of a displayed text
 
-Every text string that has an id follows a similar "path" before it gets displayed in the screen. It starts at a source point where both the english string and the string id are passed as arguments of a function. From there, the string will eventually get passed from variable to variable until it will be stored somewhere that will draw the text when needed. In order for the mod to keep track of all text accurately, it needs to **know when each text is drawn and that the string id for the drawn text is**. Below, we discuss more specific details.
+Every text string that has an id follows a similar "path" before it gets displayed in the screen. It starts at a source point where both the english string and the string id are passed as arguments of a function. From there, the string will eventually get passed from variable to variable until it will be stored somewhere that will draw the text when needed. In order for the mod to keep track of all text accurately, it needs to **know when each text is drawn and that the string id for the drawn text is**.
+
+The starting point for a variable will have the form
+
+```gml
+some_variable = stringsetloc("Some text", "some_id")
+```
+
+Note that instead of `some_variable` we could have `some_variable[0]`. As a general nomenclature, we will name both those things under a "variable", and just make the distinction that a variable has both a name and sometimes brackets (indexes).
+
+In order for the text to be read, it will eventually need to be drawn. Before that, it can be passed down to other variables. If we consider other variables, we'll always have something like this
+
+```gml
+passed_down = some_variable
+```
+
+and after an arbitrary number of such exchanges,
+
+```gml
+some_draw_function(passed_down)
+```
+
+The goal is to know the text id in the moment the draw function is called. To know that, the strategy we'll be using is what we'll call **parallel assigning**. We start by defining a variable `some_variable_id`, which we'll manually place near the `stringsetloc` call:
+
+```gml
+some_variable = stringsetloc("Some text", "some_id")
+some_variable_id = "some_id"
+```
+
+Then, each time it is exchanged, we must define helper variables
+
+```gml
+passed_down = some_variable
+passed_down_id = some_variable_id
+```
+
+And we can finally draw it, we append the text
+
+```gml
+some_draw_function(passed_down)
+append_text_line(passed_down_id)
+```
+
+It may also be necessary to initiate these helper variables, which are written as 0 by default.
+
+```gml
+passed_down = "some initial value"
+passed_down_id = 0
+```
+
+This defines the main four things we'll be doing in parallel assignment:
+
+1. Function destructuring (getting the text id out of the `stringsetloc` call)
+2. Variable exchange (passing down value from one to another)
+3. Variable initializing (setting it to 0 near where the original variable is initialized)
+4. Line appending (parallel to the drawing of the text, append the line as read)
+
+# Parallel mapping
+
+See: [[Parallel mapping]]
 
 # Text from `obj_writer`
 
