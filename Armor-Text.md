@@ -1,20 +1,26 @@
-The `scr_armorinfo` function sets a series of temporary variables with text associated with an armor piece. The variables are all assigned with their string already, so extracting the id from them is not doable. To circumvent this, this script can be edited to create other temporary variables mirror to the original ones, but for their string ids.
+The `scr_armorinfo` function sets a series of temporary variables with text associated with an armor piece. These variables are:
 
-These are all the places this function is called in chapter 2
+* `armornametemp` - Name of the armor
+* `armordesctemp` - Description
+* `amessage2temp` - Susie equip message
+* `amessage3temp` - Ralsei equip message
+* `amessage4temp` - Noelle equip message
+* `armorabilitytemp` - Armor ability
 
-# `scr_fusion_queue`
-Here, a few of the elements of the arrays `fusionIngredientName1`, `fusionIngredientName2` and `fusionResultName` are set to `armornametemp`.
+In this page, we shall try to link all the places these variables are used.
 
-The elements of `fusionIngredientName1` are passed to `optionCommentA` and `fusionIngredientName2` to `optionCommentB`. Those are both then read and drawn in the screen with `draw_text_transformed`.
+## `armornametemp`
 
-## Draw option comments
+1. `scr_armorinfo_all`
 
-To detect the string id of a drawn option comment, what can be done is use parallel arrays to `fusionIngredientName1` and `fusionIngredientName2`, containing the string id instead. Then, parallel arrays to `optionCommentA` and `optionCommentB`, followed finally by placing an "append line" call after the text is drawn, supplying the string id via the parallel arrays.
+`armornametemp` >> `armorname` >> (`scr_armorinfo_mine`) `chararmor1name`, `chararmor2name`, (`scr_shopmenu`) `_itempname`, DRAW
 
-## Fusion result name
+2. `scr_fusion_queue`
 
-Originally an element of `fusionResultName` from `src_fusion_queue`, which is obtained from the item info. It can be drawn in two places: passed to `obj_npc_hammerguy`, where it is drawn after the "fusion" is complete, or after being passed to `optionText` in `obj_custommenu`, where it will be drawn.
+`armornametemp` >> `fusionIngredientName1`, `fusionIngredientName2`, `fusionResultName`
 
-# `scr_itemget_anytype_text`
-# `obj_darkcontroller`
-# All shops
+`fusionIngredientName1` >> `optionCommentA` >> DRAW
+`fusionIngredientName2` >> `optionCommentB` >> DRAW
+
+`fusionResultName` >> `obj_fusionmenu.optionText` >> `obj_custommenu.optionText` >> DRAW
+`fusionResultName` >> `obj_npc_hammerguy.fusionResultName` >> DRAW
