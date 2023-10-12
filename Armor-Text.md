@@ -23,9 +23,33 @@ Sets a series of temporary variables with text associated with an armor piece.
 
 `>> (scr_armorinfo_all) armorname`
 
+`>> (scr_armorinfo_mine) chararmor1name`
+
+`>> (scr_armorinfo_mine) chararmor2name`
+
+`>> (scr_itemget_anytype_text) itemname`
+
+`>> (scr_itemget_anytype_text) itemgetstring`
+
+# `(scr_itemget_anytype_text) itemgetstring`
+
+`>> (scr_text) itemgetstring`
+
+# 
+
+# `(scr_armorinfo_mine) chararmor1name`
+
+`>> DRAW`
+
+# `(scr_armorinfo_mine) chararmor2name`
+
+`>> DRAW`
+
 # `(scr_armorinfo_all) armorname`
 
 `>> (scr_shopmenu) _itempname`
+
+`>> DRAW`
 
 # `(scr_shopmenu) _itempname`
 
