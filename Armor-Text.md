@@ -29,13 +29,26 @@ Sets a series of temporary variables with text associated with an armor piece.
 
 `>> (scr_itemget_anytype_text) itemname`
 
+`>> obj_shop_ch2_music.shopitemname`
+
+# `obj_shop_ch2_music.shopitemname`
+
+`>> DRAW`
+
+# `(scr_itemget_anytype_text) itemname`
+
 `>> (scr_itemget_anytype_text) itemgetstring`
 
 # `(scr_itemget_anytype_text) itemgetstring`
 
 `>> (scr_text) itemgetstring`
+`>> (obj_treasure_room) itemgetstring`
 
-# 
+# `(scr_text) itemgetstring`
+`>> global.msg`
+
+# `(obj_treasure_room) itemgetstring`
+`>> global.msg`
 
 # `(scr_armorinfo_mine) chararmor1name`
 
