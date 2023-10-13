@@ -1,30 +1,18 @@
 Welcome to the deltarune-textbox-counter wiki! Here you will learn how to contribute and look at the development goals.
 
-# Getting started
+# Beta Testing phase goals
 
-The mod is being developed using a `.csx` (C# script) for Undertale Mod Tool. Only basic C# and GML (GameMaker Language) knowledge is required to contribute.
+The mod is on its testing phase until release. The goal for release is:
+* Document the exact texboxes that are unused/not possible, or that are locked behind some special requirement such as being on console, having controller, etc
+* Ensure that the mod is indeed tracking all textboxes possible
+* Add UI for the player to choose:
+1. How they want the text progress to be displayed (in-game, externally)
+2. What settings of textboxes they want to include (bsed on the requirements, and some others)
 
-There are two scripts available currently.
+# Getting started with programming
 
-The first one is a helper script that exports all the language strings as a JSON. If you take a look at your `lang` folder in your DELTARUNE Demo game, you will see there is only a Japanese language file available for chapter 2. This script (`ExportEnLang.csx`) gets the equivalent of that but in English, which is helpful in knowing all the possible textboxes.
+Read this page if you wish to contribute with the code.
 
-The second one is where the mod is being currently worked on, the `DeltaruneTextboxesCounter.csx`.
+# Getting started with documenting
 
-# Running the scripts
-
-To run the scripts, you should get [Undertale Mod Tool](https://github.com/krzys-h/UndertaleModTool/releases) if you haven't done so already. To apply the scripts you only need to open the `data.win` for DELTARUNE and then go to `Scripts` -> `Run other script...` and select the script. To run the game just save the file and open it.
-
-TIP: To quickly test the scripts, I recommend having your DELTARUNE folder inside the `src` folder so the `data.win` and scripts are in the same directory. Also, you should have a clean backup `data.win` since you'll need to open it each time.
-
-It's also possible to use the CLI to quickly restart and run. You can do so using the command
-
-`load "PATH TO CLEAN DATA.WIN" -s "PATH TO THE SCRIPT" -o "PATH TO SAVE DATA.WIN"`
-
-and you can join it also with the command to run the DELTARUNE runner.
-
-# Contributing
-
-Next, you should consider looking at the next pages
-
-* [[Goals]] - General goals
-* [[Text Counting]] - Information about how the text counting is being done
+Read this page if you wish to help with overall text knowledge about the game.
