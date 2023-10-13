@@ -10,9 +10,7 @@ The mod is on its testing phase until release. The goal for release is:
 2. What settings of textboxes they want to include (bsed on the requirements, and some others)
 
 # Getting started with programming
-
-Read this page if you wish to contribute with the code.
+See: [[Code documentation]] if you wish to contribute with the code.
 
 # Getting started with documenting
-
-Read this page if you wish to help with overall text knowledge about the game.
+See: [[Text documenting]] if you wish to help with overall text knowledge about the game.
