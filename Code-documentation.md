@@ -41,7 +41,7 @@ See: [[Main Script]] for detailed information on the mod's code.
 
 # Secondary scripts
 
-See: [[Text Correctness System]] for more.
+See: [[Text Documenting]] for more.
 
 As commented above, these scripts are aimed to focus auxiliating in the manual work of the text documenting, and most don't have to be changed. The current scripts are listed below
 
