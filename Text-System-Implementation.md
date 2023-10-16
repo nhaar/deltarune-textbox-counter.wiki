@@ -1,5 +1,3 @@
-This is the script that creates the mod itself.
-
 # How the mod tracks the textboxes
 
 Since we are using text ids to track the textboxes, we need to be able to save them whenever their associated string is drawn. The approach the mod has done on this is by using the following technique:
