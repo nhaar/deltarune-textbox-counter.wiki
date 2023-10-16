@@ -53,3 +53,9 @@ Even though the text ID system is nice, it is far from being a complete document
 The goal of text documenting is, in short, to manually count all the textboxes and verify that all of them were possible.
 
 For more, see [[Text documenting]]
+
+# Text Expanding
+
+This is a planned and not yet implemented feature. For textboxes that are not tracked by any ID, the goal is to manually give them text IDs, using an extension system. How it will be done exactly is still up to be discussed.
+
+As well as these, adding custom tracking for image embedded text is also planned.
